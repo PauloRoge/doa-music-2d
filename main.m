@@ -7,7 +7,6 @@ close all; clear; clc
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Parameters
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-M = 16;                            % antennas
 frequency = 3e9;                   % 3 GHz
 lambda = (3e8) / frequency;        % wave-length
 delta = lambda/2;                  % antenna spacing
@@ -30,11 +29,10 @@ hold on; box on;
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Generate Pseudospectrum 2D
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Y = signals(M, snapshots, delta, lambda, AoA, source, ...
-%     d, alpha, power, noisepowerdBm);
-
+% Y = signals(...);
 load('sim_ULA_M16_T100_SNR25.mat')
 Y = data.Y;
+M = data.cfg.array.M;
 
 Pmusic = music(Y, M, theta, d_range, snapshots, delta, ...
     lambda, source);
