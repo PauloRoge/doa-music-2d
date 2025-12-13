@@ -16,7 +16,6 @@ This repository implements a 2D source localization method using the classical M
 |--------------------|-----------------------------------------------------|
 | `main.m`          | Main script to execute the MUSIC localization        |
 | `music.m`         | Core MUSIC algorithm implementation                  |
-<!--| `signals.m`       | Generates the received signals matrix (`Y`)         |-->
 | `responsearray.m` | Constructs the array response using Taylor model     |
 | `pseudospectrum.pdf` | Example output of the MUSIC pseudo-spectrum     |
 | `README.md`       | This documentation                                   |
