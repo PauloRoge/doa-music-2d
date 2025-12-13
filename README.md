@@ -31,8 +31,6 @@ Below is an example of the MUSIC pseudo-spectrum for a 2D scenario:
 
 The peaks in the spectrum correspond to the estimated positions (AoA, distance) of the sources.
 ## 📌 Notes
-
-- The number of sources is estimated using the Akaike Information Criterion (AIC).
 - Near-field effects are captured via second-order phase modeling.
 - The array geometry and propagation model are configurable via `responsearray.m`.
 
