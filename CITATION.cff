@@ -1,0 +1,19 @@
+# Arquivo: CITATION.cff
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "MUSIC-2D-NearField"
+version: "0.1.0"
+date-released: 2025-09-28
+authors:
+  - family-names: "Candido"
+    given-names: "Paulo Rogério Alfredo"
+repository-code: "https://github.com/PauloRoge/MUSIC-2D-NearField"
+license: "MIT"
+keywords:
+  - "Direction of Arrival"
+  - "Near-Field Localization"
+  - "MUSIC Algorithm"
+  - "Array Signal Processing"
+  - "Uniform Linear Array"
+  - "Range Estimation"
+  - "MATLAB"
