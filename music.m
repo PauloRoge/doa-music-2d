@@ -1,18 +1,12 @@
-function musicpseudospectrum = music(Y, M, theta, d, snapshots, delta, lambda)
+function musicpseudospectrum = music(Y, M, theta, d, ...
+    snapshots, delta, lambda, K)
 
     R = (Y * Y') / snapshots; % covariance matrix
-    
-    [eigenvectors, eigenvalues] = eig(R); % eigen decomposition
-    eigenvalues_sorted = sort(diag(eigenvalues), 'descend');
-    eigenvalues_sorted = eigenvalues_sorted / sum(eigenvalues_sorted);
-    
-    aic = estimation(M, eigenvalues_sorted, snapshots); % AIC estimation
-    [~, estimated_sources] = min(aic);
-    disp(['Estimated number of sources (AIC) for M = ', num2str(M), ': ', num2str(estimated_sources)]);
-    
+    [eigenvectors, eigenvalues] = eig(R); 
+
     [~, i] = sort(diag(eigenvalues), 'descend');
     eigenvectors = eigenvectors(:, i);
-    Vn = eigenvectors(:, estimated_sources+1:end);
+    Vn = eigenvectors(:, K+1:end);
     
     Pmusic = zeros(length(theta), length(d));
     
@@ -23,6 +17,6 @@ function musicpseudospectrum = music(Y, M, theta, d, snapshots, delta, lambda)
         end
     end
     
-    Pmusic = abs(Pmusic) / max(abs(Pmusic(:))); % Normalize spectrum
+    Pmusic = abs(Pmusic) / max(abs(Pmusic(:))); 
     musicpseudospectrum = Pmusic;
 end
